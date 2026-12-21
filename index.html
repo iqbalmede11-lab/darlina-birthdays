@@ -1,0 +1,979 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff7f8">
+  <meta name="description" content="Satu kejutan kecil untuk Nur Ariesya Darlina — selamat hari lahir, sayang.">
+  <title>Untuk Darlina, dengan penuh cinta</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #49363e;
+      --muted: #8c737d;
+      --rose: #d66b83;
+      --deep-rose: #ad4d68;
+      --blush: #fff1f3;
+      --paper: #fffaf8;
+      --line: rgba(169, 105, 124, .16);
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "DM Sans", "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; overflow-x: clip; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 8% 8%, rgba(255, 220, 226, .7), transparent 34rem),
+        radial-gradient(ellipse at 95% 43%, rgba(255, 235, 218, .55), transparent 32rem),
+        var(--paper);
+      font-family: var(--sans);
+      line-height: 1.7;
+      overflow-x: clip;
+    }
+    button, input { font: inherit; }
+    button { color: inherit; }
+    a { color: inherit; }
+    .grain {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: .14;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+    }
+    .topbar {
+      position: absolute;
+      inset: 0 0 auto;
+      z-index: 3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+      padding: 28px 0;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--deep-rose);
+      font-size: .79rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .brand svg { width: 19px; height: 19px; }
+    .nav-link {
+      color: var(--muted);
+      font-size: .86rem;
+      text-decoration: none;
+      transition: color .2s ease;
+    }
+    .nav-link:hover { color: var(--deep-rose); }
+    .hero {
+      position: relative;
+      display: grid;
+      min-height: min(850px, 100svh);
+      min-height: min(850px, 100vh);
+      place-items: center;
+      padding: 120px 24px 88px;
+      text-align: center;
+      isolation: isolate;
+    }
+    .hero::before, .hero::after {
+      position: absolute;
+      z-index: -1;
+      width: 310px;
+      height: 310px;
+      border: 1px solid rgba(214, 107, 131, .13);
+      border-radius: 50%;
+      content: "";
+    }
+    .hero::before { top: 11%; left: -190px; }
+    .hero::after { right: -200px; bottom: 8%; width: 390px; height: 390px; }
+    .hero-inner { width: min(760px, 100%); }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--deep-rose);
+      font-size: .76rem;
+      font-weight: 700;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before, .eyebrow::after {
+      width: 24px;
+      height: 1px;
+      background: currentColor;
+      content: "";
+      opacity: .55;
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    .hero h1 {
+      margin: 22px 0 17px;
+      font-family: var(--serif);
+      font-size: clamp(3.3rem, 9.5vw, 7rem);
+      font-weight: 500;
+      letter-spacing: -.055em;
+      line-height: .99;
+    }
+    .hero h1 span {
+      display: block;
+      color: var(--rose);
+      font-style: italic;
+      font-weight: 500;
+    }
+    .hero-copy {
+      max-width: 485px;
+      margin: 0 auto;
+      color: var(--muted);
+      font-size: clamp(.98rem, 2vw, 1.12rem);
+    }
+    .hero-photo-wrap {
+      position: relative;
+      width: min(305px, 69vw);
+      margin: 36px auto 28px;
+      transform: rotate(-2.2deg);
+    }
+    .hero-photo {
+      display: block;
+      width: 100%;
+      height: 235px;
+      border: 9px solid rgba(255,255,255,.92);
+      border-radius: 48% 48% 13px 13px;
+      box-shadow: 0 17px 45px rgba(139, 83, 99, .17);
+      object-fit: cover;
+    }
+    .photo-caption {
+      position: absolute;
+      right: -24px;
+      bottom: 16px;
+      display: grid;
+      width: 62px;
+      height: 62px;
+      place-items: center;
+      border: 5px solid var(--paper);
+      border-radius: 50%;
+      color: #fff;
+      background: var(--rose);
+      box-shadow: 0 8px 18px rgba(173, 77, 104, .22);
+      transform: rotate(12deg);
+    }
+    .photo-caption svg { width: 24px; height: 24px; }
+    .hero-date {
+      margin: 0 0 24px;
+      color: var(--muted);
+      font-size: .83rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    .primary-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 49px;
+      padding: 0 23px;
+      border: 1px solid var(--deep-rose);
+      border-radius: 999px;
+      color: white;
+      background: var(--deep-rose);
+      font-size: .88rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 9px 22px rgba(173, 77, 104, .17);
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .primary-link:hover { background: #963f59; box-shadow: 0 12px 25px rgba(173, 77, 104, .25); transform: translateY(-2px); }
+    .primary-link svg { width: 17px; height: 17px; }
+    .scroll-cue {
+      position: absolute;
+      bottom: 24px;
+      left: 50%;
+      color: #a68d95;
+      font-size: .68rem;
+      letter-spacing: .17em;
+      text-transform: uppercase;
+      transform: translateX(-50%);
+    }
+    .section {
+      width: min(1050px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 100px 0;
+    }
+    .section-heading {
+      max-width: 620px;
+      margin: 0 auto 48px;
+      text-align: center;
+    }
+    .section-heading h2 {
+      margin: 14px 0 12px;
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 5vw, 3.65rem);
+      font-weight: 500;
+      letter-spacing: -.035em;
+      line-height: 1.14;
+    }
+    .section-heading p { margin-bottom: 0; color: var(--muted); }
+    .story {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .story::before {
+      position: absolute;
+      top: 29px;
+      right: 16%;
+      left: 16%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #eac1ca, #eac1ca, transparent);
+      content: "";
+    }
+    .story-card {
+      position: relative;
+      padding: 0 22px 24px;
+      text-align: center;
+    }
+    .story-dot {
+      position: relative;
+      display: grid;
+      width: 59px;
+      height: 59px;
+      margin: 0 auto 22px;
+      place-items: center;
+      border: 1px solid #f0d7dc;
+      border-radius: 50%;
+      color: var(--deep-rose);
+      background: var(--paper);
+    }
+    .story-dot svg { width: 22px; height: 22px; }
+    .story-date {
+      margin-bottom: 8px;
+      color: var(--deep-rose);
+      font-size: .72rem;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .story-card h3 {
+      margin-bottom: 8px;
+      font-family: var(--serif);
+      font-size: 1.35rem;
+      font-weight: 600;
+    }
+    .story-card p { margin: 0; color: var(--muted); font-size: .91rem; }
+    .distance-card {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(14px, 4vw, 42px);
+      margin-top: 34px;
+      padding: 23px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(255,255,255,.58);
+    }
+    .place { text-align: center; }
+    .place strong { display: block; font-family: var(--serif); font-size: 1.15rem; font-weight: 600; }
+    .place small { color: var(--muted); font-size: .78rem; }
+    .distance-line { display: flex; align-items: center; gap: 8px; color: var(--rose); }
+    .distance-line span { width: clamp(22px, 8vw, 100px); border-top: 1px dashed #d9a1af; }
+    .distance-line svg { width: 21px; height: 21px; }
+    .message-section {
+      position: relative;
+      width: 100%;
+      padding: 100px 20px;
+      background: linear-gradient(145deg, rgba(255,237,240,.72), rgba(255,247,239,.75));
+    }
+    .letter {
+      position: relative;
+      width: min(690px, 100%);
+      margin: 0 auto;
+      padding: clamp(30px, 7vw, 62px);
+      border: 1px solid rgba(206, 147, 161, .3);
+      border-radius: 4px 28px 4px 28px;
+      background: rgba(255,255,255,.76);
+      box-shadow: 0 22px 60px rgba(128, 77, 90, .08);
+    }
+    .letter::before {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 32px;
+      height: 32px;
+      border-top: 1px solid #e8bbc5;
+      border-right: 1px solid #e8bbc5;
+      content: "";
+    }
+    .letter .salutation {
+      margin-bottom: 17px;
+      color: var(--deep-rose);
+      font-family: var(--serif);
+      font-size: 1.43rem;
+      font-style: italic;
+    }
+    .letter p { color: #705962; font-size: .99rem; }
+    .letter .signoff {
+      margin: 27px 0 0;
+      color: var(--deep-rose);
+      font-family: var(--serif);
+      font-size: 1.36rem;
+      font-style: italic;
+    }
+    .memory-tools { display: flex; justify-content: center; margin: -20px 0 28px; }
+    .memory-shuffle {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 45px;
+      padding: 0 18px;
+      border: 1px solid #e8c5ce;
+      border-radius: 999px;
+      color: var(--deep-rose);
+      background: rgba(255,255,255,.76);
+      font-size: .83rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+    }
+    .memory-shuffle:hover { background: #fff; box-shadow: 0 8px 22px rgba(173,77,104,.12); transform: translateY(-2px); }
+    .memory-shuffle svg { width: 17px; height: 17px; }
+    .memory-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-auto-rows: 190px;
+      gap: 14px;
+    }
+    .memory-card {
+      position: relative;
+      overflow: hidden;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      border-radius: 17px;
+      background: #f1dce0;
+      box-shadow: 0 10px 26px rgba(128,77,90,.08);
+      cursor: pointer;
+      isolation: isolate;
+      text-align: left;
+    }
+    .memory-card:first-child { grid-column: span 2; grid-row: span 2; }
+    .memory-card::after {
+      position: absolute;
+      z-index: 0;
+      inset: 30% 0 0;
+      background: linear-gradient(transparent, rgba(28,16,22,.68));
+      content: "";
+      pointer-events: none;
+    }
+    .memory-card img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .6s cubic-bezier(.2,.7,.2,1), filter .3s ease;
+    }
+    .memory-card:hover img { filter: saturate(1.08); transform: scale(1.055); }
+    .memory-card:focus-visible, .memory-shuffle:focus-visible, .memory-dialog button:focus-visible {
+      outline: 3px solid #b64f6b;
+      outline-offset: 3px;
+    }
+    .memory-caption {
+      position: absolute;
+      z-index: 1;
+      right: 14px;
+      bottom: 12px;
+      left: 14px;
+      color: white;
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      line-height: 1.3;
+      text-shadow: 0 1px 8px rgba(20,10,12,.55);
+    }
+    .memory-tag {
+      position: absolute;
+      z-index: 1;
+      top: 11px;
+      left: 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 9px;
+      border: 1px solid rgba(255,255,255,.55);
+      border-radius: 999px;
+      color: white;
+      background: rgba(47,30,36,.4);
+      font-size: .62rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      backdrop-filter: blur(7px);
+    }
+    .memory-tag svg { width: 12px; height: 12px; }
+    .memory-count { margin: 18px 0 0; color: var(--muted); font-size: .78rem; text-align: center; }
+    .memory-dialog {
+      width: min(900px, calc(100% - 24px));
+      max-width: none;
+      max-height: calc(100% - 24px);
+      padding: clamp(14px, 3vw, 24px);
+      border: 1px solid rgba(255,255,255,.6);
+      border-radius: 24px;
+      color: var(--ink);
+      background: #fffaf8;
+      box-shadow: 0 30px 100px rgba(28,16,22,.3);
+    }
+    .memory-dialog::backdrop { background: rgba(38,23,30,.76); backdrop-filter: blur(7px); }
+    .memory-dialog-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .memory-dialog-title { margin: 0; font-family: var(--serif); font-size: clamp(1.2rem, 3vw, 1.7rem); font-weight: 500; }
+    .memory-close, .memory-nav {
+      display: grid;
+      place-items: center;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: var(--deep-rose);
+      background: white;
+      cursor: pointer;
+      transition: background .2s ease, transform .2s ease;
+    }
+    .memory-close:hover, .memory-nav:hover { background: var(--blush); transform: scale(1.04); }
+    .memory-close svg, .memory-nav svg { width: 19px; height: 19px; }
+    .memory-stage {
+      display: grid;
+      min-height: 220px;
+      max-height: 68vh;
+      place-items: center;
+      overflow: hidden;
+      border-radius: 15px;
+      background: #241d20;
+    }
+    .memory-stage img, .memory-stage video {
+      display: block;
+      max-width: 100%;
+      max-height: 68vh;
+      object-fit: contain;
+    }
+    .memory-stage video { width: 100%; }
+    .memory-stage video[hidden] { display: none; }
+    .video-fallback { padding: 24px; color: white; text-align: center; }
+    .video-fallback a { display: inline-block; margin-top: 10px; color: #ffe2e9; font-weight: 700; }
+    .memory-dialog-footer { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding-top: 14px; }
+    .memory-dialog-caption { margin: 0; color: var(--muted); font-size: .88rem; }
+    .memory-controls { display: flex; align-items: center; gap: 9px; }
+    .memory-position { min-width: 55px; color: var(--muted); font-size: .75rem; text-align: center; }
+    .music-card {
+      display: grid;
+      grid-template-columns: 1fr .95fr;
+      gap: 32px;
+      align-items: center;
+      padding: clamp(25px, 5vw, 48px);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: rgba(255,255,255,.72);
+      box-shadow: 0 16px 45px rgba(128, 77, 90, .06);
+    }
+    .music-copy .eyebrow { font-size: .68rem; }
+    .music-copy h2 {
+      margin: 14px 0 12px;
+      font-family: var(--serif);
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 500;
+      letter-spacing: -.04em;
+      line-height: 1.1;
+    }
+    .music-copy p { margin: 0; color: var(--muted); font-size: .91rem; }
+    .audio-panel {
+      display: grid;
+      grid-template-columns: 58px minmax(0, 1fr);
+      gap: 14px;
+      align-items: center;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: linear-gradient(135deg, #fff, #fff4f5);
+    }
+    .audio-art {
+      position: relative;
+      display: grid;
+      width: 58px;
+      height: 58px;
+      place-items: center;
+      border: 7px solid #f5dce2;
+      border-radius: 50%;
+      color: white;
+      background: repeating-radial-gradient(circle, #9f5169 0 2px, #71354c 3px 4px);
+      box-shadow: 0 5px 15px rgba(128,77,90,.16);
+    }
+    .audio-art.is-playing { animation: record-spin 7s linear infinite; }
+    .audio-art svg { width: 18px; height: 18px; filter: drop-shadow(0 1px 2px rgba(0,0,0,.2)); }
+    .audio-track strong { display: block; font-family: var(--serif); font-size: 1.12rem; }
+    .audio-track span { color: var(--muted); font-size: .77rem; }
+    .audio-panel audio { grid-column: 1 / -1; width: 100%; height: 42px; accent-color: var(--deep-rose); }
+    .audio-status { grid-column: 1 / -1; min-height: 1.4em; margin: -4px 0 0; color: var(--muted); font-size: .76rem; }
+    .audio-start { grid-column: 1 / -1; justify-self: start; }
+    .audio-start[hidden] { display: none; }
+    .audio-start[hidden] { display: none; }
+    .ending {
+      padding: 94px 24px 45px;
+      text-align: center;
+    }
+    .ending-heart {
+      display: grid;
+      width: 58px;
+      height: 58px;
+      margin: 0 auto 18px;
+      place-items: center;
+      border: 1px solid #f0d1d8;
+      border-radius: 50%;
+      color: var(--deep-rose);
+      background: #fff5f6;
+    }
+    .ending-heart svg { width: 25px; height: 25px; }
+    .ending h2 {
+      margin-bottom: 8px;
+      font-family: var(--serif);
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 500;
+      letter-spacing: -.035em;
+    }
+    .ending p { margin-bottom: 35px; color: var(--muted); font-size: .91rem; }
+    .footer { color: #a58e96; font-size: .72rem; letter-spacing: .05em; }
+    .heart-float {
+      position: fixed;
+      z-index: 10;
+      bottom: -28px;
+      pointer-events: none;
+      animation: float-up 3.6s ease-out forwards;
+    }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.is-visible { opacity: 1; transform: translateY(0); }
+    @keyframes float-up {
+      0% { opacity: 0; transform: translateY(0) rotate(0deg) scale(.8); }
+      12% { opacity: .8; }
+      100% { opacity: 0; transform: translateY(-110vh) rotate(35deg) scale(1.25); }
+    }
+    @keyframes record-spin { to { transform: rotate(360deg); } }
+    @media (max-width: 720px) {
+      .topbar { width: calc(100% - 36px); padding-top: 20px; }
+      .nav-link { font-size: .78rem; }
+      .hero { min-height: 760px; min-height: 94svh; padding-top: 105px; }
+      .hero-photo { height: 210px; }
+      .section { padding: 76px 0; }
+      .story { grid-template-columns: 1fr; gap: 7px; }
+      .story::before { top: 30px; bottom: 32px; left: 29px; width: 1px; height: auto; }
+      .story-card { display: grid; grid-template-columns: 59px 1fr; gap: 0 18px; padding: 0 0 20px; text-align: left; }
+      .story-dot { grid-row: 1 / span 3; margin: 0; }
+      .story-date { align-self: end; margin-bottom: 4px; }
+      .story-card h3 { margin-bottom: 4px; }
+      .distance-card { gap: 12px; padding: 19px 10px; }
+      .distance-line { gap: 4px; }
+      .distance-line span { width: 19px; }
+      .place strong { font-size: 1rem; }
+      .place small { font-size: .69rem; }
+      .message-section { padding: 76px 18px; }
+      .memory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 170px; gap: 10px; }
+      .memory-card:first-child { grid-row: span 2; }
+      .memory-caption { right: 10px; bottom: 9px; left: 10px; font-size: .92rem; }
+      .memory-tag { top: 8px; left: 8px; font-size: .56rem; }
+      .memory-dialog-footer { align-items: flex-start; }
+      .memory-dialog-caption { padding-top: 8px; }
+      .memory-controls { gap: 5px; }
+      .memory-nav { width: 38px; height: 38px; }
+      .music-card { grid-template-columns: 1fr; gap: 22px; }
+      .ending { padding-top: 72px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Kembali ke atas">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.4 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Little love note
+    </a>
+    <a class="nav-link" href="#cerita">Cerita kita <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="eyebrow">Untuk seorang bidadari</div>
+        <h1>Happy birthday,<span>Darlina.</span></h1>
+        <p class="hero-copy">Hari ini dunia meraikan kelahiran seseorang yang perlahan-lahan menjadi dunia saya.</p>
+        <div class="hero-photo-wrap">
+          <img class="hero-photo" src="photo-07.jpg" alt="Darlina tersenyum dalam gambar kenangan" fetchpriority="high">
+          <span class="photo-caption" aria-label="Dengan penuh cinta">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.4 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" fill="currentColor"/></svg>
+          </span>
+        </div>
+        <p class="hero-date">22 Disember 2026 <span aria-hidden="true">·</span> 21 tahun penuh indah</p>
+        <a class="primary-link" href="#surat">Baca surat kecil ini
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 10l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">Dibuat dengan cinta · ↓</div>
+    </section>
+
+    <section class="section" id="cerita">
+      <div class="section-heading reveal">
+        <div class="eyebrow">Satu kebetulan yang indah</div>
+        <h2>Daripada pandang dari jauh,<br><em>hingga jadi kita.</em></h2>
+        <p>Setiap kisah ada permulaannya. Ini permulaan kisah kita.</p>
+      </div>
+      <div class="story">
+        <article class="story-card reveal">
+          <div class="story-dot" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M12 21s7-4.4 7-11a4 4 0 0 0-7-2.6A4 4 0 0 0 5 10c0 6.6 7 11 7 11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M9.5 11.5h5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+          </div>
+          <div class="story-date">Zaman Form 6</div>
+          <h3>Admire dari jauh</h3>
+          <p>Kita pernah berada di tempat yang sama. Saya cuma sempat sebulan di Form 6—cukup untuk mengagumi awak, belum cukup untuk berkenalan.</p>
+        </article>
+        <article class="story-card reveal">
+          <div class="story-dot" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8v.5Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="story-date">6 Ogos 2026</div>
+          <h3>Hai, TikTok</h3>
+          <p>Tak sangka pertemuan yang tak dirancang di TikTok membuka jalan untuk kita mula mengenali hati masing-masing.</p>
+        </article>
+        <article class="story-card reveal">
+          <div class="story-dot" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.4 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </div>
+          <div class="story-date">5 Disember 2026</div>
+          <h3>Rasmi jadi kita</h3>
+          <p>Selepas hampir empat bulan saling mengenali, bermulalah satu hubungan yang saya harap akan terus kita jaga bersama.</p>
+        </article>
+      </div>
+      <div class="distance-card reveal" aria-label="Hubungan jarak jauh dari Shah Alam ke Tumpat">
+        <div class="place"><strong>Shah Alam</strong><small>Selangor · tempat saya</small></div>
+        <div class="distance-line" aria-hidden="true"><span></span><svg viewBox="0 0 24 24" fill="none"><path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.4 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" fill="currentColor"/></svg><span></span></div>
+        <div class="place"><strong>Tumpat</strong><small>Kelantan · tempat awak</small></div>
+      </div>
+    </section>
+
+    <section class="message-section" id="surat">
+      <div class="section-heading reveal">
+        <div class="eyebrow">Daripada hati saya</div>
+        <h2>A little letter<br><em>for my favourite person.</em></h2>
+      </div>
+      <article class="letter reveal">
+        <p class="salutation">Sayangku, Nur Ariesya Darlina binti Rosli,</p>
+        <p>Selamat hari lahir yang ke-21, mylove. 🤍</p>
+        <p>Lucukan bila fikir dulu saya cuma mengagumi awak dari jauh time Form 6. And then satu pertemuan tak dirancang yang membawa saya kepada seseorang yang begitu baik, cantik, rajin dan lemah lembut seperti awak?</p>
+        <p>Terima kasih sebab hadir dalam hidup saya, sebab sudi mengenali saya, melawyan kerenah saya dan sebab memilih untuk tetap tidak berputus asa dengan. Walaupun jarak kita jauh tapi jarak tak pernah mengubah betapa istimewanya awak untuk saya. Saya akan terus hargai setiap mesej, setiap panggilan dan setiap momen kecil yang kita kongsi.</p>
+        <p>Semoga usia baru ini membawa banyak kebahagiaan, ketenangan, rezeki dan segala perkara baik yang awak layak dapat. Terus jadi Darlina yang lembut hatinya dan indah senyumannya. Semoga semua impian awak satu demi satu menjadi nyata.</p>
+        <p>Hari ini hari awak, tapi saya yang rasa bertuah sebab dapat meraikannya bersama awak. Saya sayang awak—lebih daripada yang jarak ini mampu ukur.</p>
+        <p class="signoff">Selamat hari lahir, bidadari saya. 💗</p>
+      </article>
+    </section>
+
+    <section class="section" id="kenangan">
+      <div class="section-heading reveal">
+        <div class="eyebrow">Simpan momen manis</div>
+        <h2>Our little <em>memory lane.</em></h2>
+        <p>Enam belas gambar, empat video, dan terlalu banyak sebab untuk senyum. Maaf la sebab kita belum ada gambar together ii lagi.</p>
+      </div>
+      <div class="memory-tools">
+        <button class="memory-shuffle" id="random-memory" type="button">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Pilih satu gadis comel saya
+        </button>
+      </div>
+      <div class="memory-grid" id="memory-grid" aria-label="Album gambar dan video Darlina"></div>
+      <p class="memory-count" id="memory-count">16 gambar · 4 video · semuanya istimewa</p>
+      <p class="memory-count">Simpan folder <strong>media</strong> bersama fail HTML apabila berkongsi halaman ini.</p>
+    </section>
+
+    <dialog class="memory-dialog" id="memory-dialog" aria-labelledby="memory-title">
+      <div class="memory-dialog-head">
+        <h2 class="memory-dialog-title" id="memory-title">Kenangan kita</h2>
+        <button class="memory-close" id="memory-close" type="button" aria-label="Tutup album">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="memory-stage" id="memory-stage"></div>
+      <div class="memory-dialog-footer">
+        <p class="memory-dialog-caption" id="memory-caption"></p>
+        <div class="memory-controls">
+          <button class="memory-nav" id="memory-previous" type="button" aria-label="Kenangan sebelumnya">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m15 18-6-6 6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="memory-position" id="memory-position" aria-live="polite"></span>
+          <button class="memory-nav" id="memory-next" type="button" aria-label="Kenangan seterusnya">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9 18 6-6-6-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
+    </dialog>
+
+    <section class="section" id="lagu">
+      <div class="music-card reveal">
+        <div class="music-copy">
+          <div class="eyebrow">Lagu untuk kita</div>
+          <h2>Our song,<br><em>just for you.</em></h2>
+          <p>Saya letakkan lagu ini khas untuk awak sayangku.</p>
+        </div>
+        <div class="audio-panel">
+          <div class="audio-art" id="audio-art" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.4 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" fill="currentColor"/></svg>
+          </div>
+          <div class="audio-track">
+            <strong>Perfect</strong>
+            <span>Ed Sheeran · untuk Darlina, dengan cinta</span>
+          </div>
+          <audio id="birthday-song" controls autoplay preload="auto">
+            <source src="perfect.mp3" type="audio/mpeg">
+            Awak terlalu sempurna sayangku
+          </audio>
+          <p class="audio-status" id="audio-status" role="status" aria-live="polite">Cuba memainkan lagu secara automatik…</p>
+          <button class="primary-link audio-start" id="audio-start" type="button" hidden>Tekan untuk mainkan lagu
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m8 5 12 7-12 7V5Z" fill="currentColor"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section class="ending">
+      <div class="ending-heart" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M20.8 4.7a5.5 5.5 0 0 0-7.8 0L12 5.8l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.4 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h2>To my favourite person.</h2>
+      <p>Jauh di mata, dekat selalu di hati. Selamat hari lahir, sayang.</p>
+      <button class="primary-link" id="surprise-button" type="button">Tekan manyak manyakkkk
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14m-7-7h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <div class="footer">Dibuat khas untuk Nur Ariesya Darlina · 22.12.2026</div>
+    </section>
+  </main>
+  <script>
+    (function () {
+      var birthdaySong = document.getElementById("birthday-song");
+      var audioStatus = document.getElementById("audio-status");
+      var audioStart = document.getElementById("audio-start");
+      var audioArt = document.getElementById("audio-art");
+
+      function showPlayingStatus() {
+        audioStatus.textContent = "Lagu sedang dimainkan. Enjoy lagu kita. 🤍";
+        audioStart.hidden = true;
+        audioArt.classList.add("is-playing");
+      }
+
+      function showAutoplayFallback() {
+        audioStatus.textContent = "Browser menyekat autoplay. Tekan butang untuk mula dengar lagu.";
+        audioStart.hidden = false;
+        audioArt.classList.remove("is-playing");
+      }
+
+      var autoplayTimeout = window.setTimeout(function () {
+        if (birthdaySong.readyState === 0 && !birthdaySong.error) {
+          audioStatus.textContent = "Lagu belum mula dimuatkan. Pastikan perfect.mp3 berada bersama halaman, atau tekan play.";
+          audioStart.hidden = false;
+        }
+      }, 4000);
+      birthdaySong.addEventListener("playing", function () {
+        window.clearTimeout(autoplayTimeout);
+        showPlayingStatus();
+      });
+      birthdaySong.addEventListener("pause", function () {
+        audioArt.classList.remove("is-playing");
+        if (!birthdaySong.ended) audioStatus.textContent = "Lagu dijeda.";
+      });
+      birthdaySong.addEventListener("ended", function () {
+        audioArt.classList.remove("is-playing");
+        audioStatus.textContent = "Lagu sudah habis. Semoga awak suka. 💗";
+      });
+      birthdaySong.addEventListener("error", function () {
+        audioArt.classList.remove("is-playing");
+        audioStart.hidden = true;
+        audioStatus.textContent = "Fail lagu tak dapat dibuka. Pastikan perfect.mp3 berada bersama fail HTML.";
+      });
+      audioStart.addEventListener("click", function () {
+        var playback = birthdaySong.play();
+        if (playback && typeof playback.then === "function") {
+          playback.then(showPlayingStatus).catch(showAutoplayFallback);
+        }
+      });
+      var autoplay = birthdaySong.play();
+      if (autoplay && typeof autoplay.then === "function") {
+        autoplay.then(showPlayingStatus).catch(showAutoplayFallback);
+      }
+
+      var photoFolder = "";
+      var videoFolder = "";
+      var memories = [
+        { type: "photo", src: photoFolder + "photo-01.jpg", alt: "Gambar kenangan Darlina", caption: "Senyuman yang mula saya kenal" },
+        { type: "photo", src: photoFolder + "photo-02.jpg", alt: "Darlina dalam gambar selfie", caption: "Senyuman awak yang manis" },
+        { type: "photo", src: photoFolder + "photo-03.jpg", alt: "Darlina dengan tudung merah jambu", caption: "Cantik dalam setiap gaya" },
+        { type: "photo", src: photoFolder + "photo-04.jpg", alt: "Potret Darlina", caption: "Bila awak senyum, hari saya cerah" },
+        { type: "photo", src: photoFolder + "photo-05.jpg", alt: "Potret Darlina dengan tudung cerah", caption: "Awak dengan senyuman manis" },
+        { type: "photo", src: photoFolder + "photo-06.jpg", alt: "Darlina tersenyum", caption: "Hari-hari jadi indah bila nampak awak" },
+        { type: "photo", src: photoFolder + "photo-07.jpg", alt: "Selfie Darlina dengan senyuman", caption: "Momen kecil yang saya suka" },
+        { type: "photo", src: photoFolder + "photo-08.jpg", alt: "Darlina dalam potret", caption: "A little moment I want to keep" },
+        { type: "photo", src: photoFolder + "photo-09.jpg", alt: "Potret Darlina", caption: "Manis macam selalu" },
+        { type: "photo", src: photoFolder + "photo-10.jpg", alt: "Darlina dengan senyuman", caption: "Senyum awak favourite saya" },
+        { type: "photo", src: photoFolder + "photo-11.jpg", alt: "Darlina di tepi pantai", caption: "Kenangan tepi pantai" },
+        { type: "photo", src: photoFolder + "photo-12.jpg", alt: "Darlina memakai tudung merah", caption: "Bidadari yang saya banggakan" },
+        { type: "photo", src: photoFolder + "photo-13.jpg", alt: "Darlina bergambar di kedai", caption: "Cantik dengan gaya awak sendiri" },
+        { type: "photo", src: photoFolder + "photo-14.jpg", alt: "Darlina bergambar dengan bantal comel", caption: "Si paling comel dan manja" },
+        { type: "photo", src: photoFolder + "photo-15.jpg", alt: "Darlina memakai pakaian hijau", caption: "Anggun dalam hijau" },
+        { type: "photo", src: photoFolder + "photo-16.jpg", alt: "Darlina bergambar di luar", caption: "Cantik, di mana-mana pun" },
+        { type: "video", src: videoFolder + "memory-01.mp4", poster: photoFolder + "photo-02.jpg", alt: "Video kenangan pertama", caption: "Satu video, seribu kali rindu" },
+        { type: "video", src: videoFolder + "memory-02.mp4", poster: photoFolder + "photo-07.jpg", alt: "Video kenangan kedua", caption: "Momen bergerak yang saya sayang" },
+        { type: "video", src: videoFolder + "memory-03.mp4", poster: photoFolder + "photo-11.jpg", alt: "Video kenangan ketiga", caption: "Tekan play untuk ulang kenangan" },
+        { type: "video", src: videoFolder + "memory-04.mp4", poster: photoFolder + "photo-15.jpg", alt: "Video kenangan keempat", caption: "Untuk disimpan dan dirindui" }
+      ];
+      var memoryGrid = document.getElementById("memory-grid");
+      var memoryDialog = document.getElementById("memory-dialog");
+      var memoryStage = document.getElementById("memory-stage");
+      var memoryTitle = document.getElementById("memory-title");
+      var memoryCaption = document.getElementById("memory-caption");
+      var memoryPosition = document.getElementById("memory-position");
+      var currentMemory = -1;
+
+      memories.forEach(function (memory, index) {
+        var card = document.createElement("button");
+        var image = document.createElement("img");
+        var tag = document.createElement("span");
+        var caption = document.createElement("span");
+        card.type = "button";
+        card.className = "memory-card reveal";
+        card.dataset.memoryIndex = String(index);
+        card.setAttribute("aria-label", (memory.type === "video" ? "Tonton " : "Buka ") + memory.alt);
+        image.src = memory.type === "video" ? memory.poster : memory.src;
+        image.alt = memory.type === "video" ? "" : memory.alt;
+        image.loading = "lazy";
+        tag.className = "memory-tag";
+        tag.textContent = memory.type === "video" ? "Video · play" : "Photo";
+        caption.className = "memory-caption";
+        caption.textContent = memory.caption;
+        card.appendChild(image);
+        card.appendChild(tag);
+        card.appendChild(caption);
+        memoryGrid.appendChild(card);
+      });
+
+      function showMemory(index) {
+        currentMemory = (index + memories.length) % memories.length;
+        var memory = memories[currentMemory];
+        var media;
+        memoryStage.replaceChildren();
+        if (memory.type === "video") {
+          media = document.createElement("video");
+          media.controls = true;
+          media.playsInline = true;
+          media.preload = "metadata";
+          media.poster = memory.poster;
+          media.setAttribute("aria-label", memory.alt);
+          media.addEventListener("error", function () {
+            var fallback = document.createElement("div");
+            var message = document.createElement("p");
+            var download = document.createElement("a");
+            media.hidden = true;
+            fallback.className = "video-fallback";
+            fallback.setAttribute("role", "alert");
+            message.textContent = "Pelayar ini tak dapat memainkan video. Cuba buka fail dengan pemain video pada peranti awak.";
+            download.href = memory.src;
+            download.download = "Darlina-" + memory.src.split("/").pop();
+            download.textContent = "Muat turun video";
+            fallback.appendChild(message);
+            fallback.appendChild(download);
+            memoryStage.appendChild(fallback);
+          }, { once: true });
+        } else {
+          media = document.createElement("img");
+          media.alt = memory.alt;
+        }
+        media.src = memory.src;
+        memoryStage.appendChild(media);
+        memoryTitle.textContent = memory.type === "video" ? "Satu video untuk awak" : "Satu kenangan manis";
+        memoryCaption.textContent = memory.caption;
+        memoryPosition.textContent = String(currentMemory + 1).padStart(2, "0") + " / " + memories.length;
+        if (!memoryDialog.open) memoryDialog.showModal();
+      }
+
+      memoryGrid.addEventListener("click", function (event) {
+        var card = event.target.closest("[data-memory-index]");
+        if (card) showMemory(Number(card.dataset.memoryIndex));
+      });
+      document.getElementById("memory-close").addEventListener("click", function () {
+        memoryDialog.close();
+      });
+      document.getElementById("memory-previous").addEventListener("click", function () {
+        showMemory(currentMemory - 1);
+      });
+      document.getElementById("memory-next").addEventListener("click", function () {
+        showMemory(currentMemory + 1);
+      });
+      document.getElementById("random-memory").addEventListener("click", function () {
+        var next = Math.floor(Math.random() * memories.length);
+        if (memories.length > 1 && next === currentMemory) next = (next + 1) % memories.length;
+        showMemory(next);
+      });
+      memoryDialog.addEventListener("click", function (event) {
+        if (event.target === memoryDialog) memoryDialog.close();
+      });
+      memoryDialog.addEventListener("close", function () {
+        memoryStage.replaceChildren();
+      });
+      document.addEventListener("keydown", function (event) {
+        if (!memoryDialog.open) return;
+        if (event.key === "Escape") {
+          memoryDialog.close();
+          return;
+        }
+        if (event.key === "ArrowLeft") showMemory(currentMemory - 1);
+        if (event.key === "ArrowRight") showMemory(currentMemory + 1);
+      });
+
+      var revealElements = document.querySelectorAll(".reveal");
+      if ("IntersectionObserver" in window) {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealElements.forEach(function (element) { observer.observe(element); });
+      } else {
+        revealElements.forEach(function (element) { element.classList.add("is-visible"); });
+      }
+
+      document.getElementById("surprise-button").addEventListener("click", function () {
+        var colors = ["#d66b83", "#ed9eaa", "#bd829c", "#e7b66c"];
+        for (var index = 0; index < 24; index += 1) {
+          window.setTimeout(function () {
+            var heart = document.createElement("span");
+            heart.className = "heart-float";
+            heart.textContent = Math.random() > .35 ? "♥" : "✦";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+            heart.style.fontSize = (12 + Math.random() * 20) + "px";
+            heart.style.animationDuration = (2.8 + Math.random() * 1.6) + "s";
+            document.body.appendChild(heart);
+            heart.addEventListener("animationend", function () { heart.remove(); }, { once: true });
+          }, index * 75);
+        }
+        this.textContent = "I love you, Darlina. ♥";
+      });
+
+    }());
+  </script>
+</body>
+</html>
